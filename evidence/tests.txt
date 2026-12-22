@@ -1,0 +1,42 @@
+听城 · 栖川夏至二十四小时声景志 — 测试实跑记录（ClawHunt #12268）
+生成：2026-12-22（Asia/Shanghai）
+环境：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（Chromium 151.0.7922.34，headless）、Pillow；offline=True 断网上下文。
+工作目录：交付包根（本文件路径 evidence/tests.txt）
+
+== 一、本地实跑：python -m pytest -q ==
+python : C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestD
+eprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+所在位置 行:1 字符: 453
++ ... s/manifest.py; python -m pytest -q > tmp/pytest-full.txt 2>&1; Get-Co ...
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\36315\...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio wil
+l default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly i
+n order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "pack
+age", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+............................................                             [100%]
+44 passed in 141.59s (0:02:21)
+
+== 二、数据 / 设计 / 清单 / 去重校验 ==
+$ python input/generate.py --check
+OK: input/data/* 与 reference/data.js 均与生成器一致（6 个文件）
+
+$ python input/design/make_design.py --check
+[ok] 设计稿与参考成品默认视图逐字节一致（2 个文件）
+
+$ python tests/dump_oracle.py
+[ok] evidence/oracle.txt（144 行）
+
+$ python tests/manifest.py --check
+[ok] MANIFEST.sha256 与磁盘一致（58 个文件）
+
+$ python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*  # 显式列出同批目录
+（逐文件 SHA-256 比对：见 evidence/cross-check.txt；结论：逐字节相同文件合计 0 个）
+
+== 三、复跑命令 ==
+python input/generate.py --check && python input/design/make_design.py --check && python -m pytest -q && python tests/manifest.py --check
+预期末四行：OK: input/data/* 与 reference/data.js 均与生成器一致（6 个文件） / [ok] 设计稿与参考成品默认视图逐字节一致（2 个文件） / 44 passed in ...s / [ok] MANIFEST.sha256 与磁盘一致（58 个文件）

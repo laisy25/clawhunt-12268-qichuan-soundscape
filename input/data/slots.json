@@ -1,0 +1,204 @@
+{
+  "slots": [
+    {
+      "slot": 1,
+      "key": "h01",
+      "label": "00–02",
+      "short": "00",
+      "start": "00:00",
+      "end": "02:00",
+      "part": "night"
+    },
+    {
+      "slot": 2,
+      "key": "h02",
+      "label": "02–04",
+      "short": "02",
+      "start": "02:00",
+      "end": "04:00",
+      "part": "night"
+    },
+    {
+      "slot": 3,
+      "key": "h03",
+      "label": "04–06",
+      "short": "04",
+      "start": "04:00",
+      "end": "06:00",
+      "part": "night"
+    },
+    {
+      "slot": 4,
+      "key": "h04",
+      "label": "06–08",
+      "short": "06",
+      "start": "06:00",
+      "end": "08:00",
+      "part": "dawn"
+    },
+    {
+      "slot": 5,
+      "key": "h05",
+      "label": "08–10",
+      "short": "08",
+      "start": "08:00",
+      "end": "10:00",
+      "part": "dawn"
+    },
+    {
+      "slot": 6,
+      "key": "h06",
+      "label": "10–12",
+      "short": "10",
+      "start": "10:00",
+      "end": "12:00",
+      "part": "day"
+    },
+    {
+      "slot": 7,
+      "key": "h07",
+      "label": "12–14",
+      "short": "12",
+      "start": "12:00",
+      "end": "14:00",
+      "part": "day"
+    },
+    {
+      "slot": 8,
+      "key": "h08",
+      "label": "14–16",
+      "short": "14",
+      "start": "14:00",
+      "end": "16:00",
+      "part": "day"
+    },
+    {
+      "slot": 9,
+      "key": "h09",
+      "label": "16–18",
+      "short": "16",
+      "start": "16:00",
+      "end": "18:00",
+      "part": "dusk"
+    },
+    {
+      "slot": 10,
+      "key": "h10",
+      "label": "18–20",
+      "short": "18",
+      "start": "18:00",
+      "end": "20:00",
+      "part": "dusk"
+    },
+    {
+      "slot": 11,
+      "key": "h11",
+      "label": "20–22",
+      "short": "20",
+      "start": "20:00",
+      "end": "22:00",
+      "part": "dusk"
+    },
+    {
+      "slot": 12,
+      "key": "h12",
+      "label": "22–24",
+      "short": "22",
+      "start": "22:00",
+      "end": "24:00",
+      "part": "night"
+    }
+  ],
+  "dayparts": [
+    {
+      "id": "night",
+      "name": "夜",
+      "range": "22:00–06:00",
+      "slots": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "tone": "#0b1526"
+    },
+    {
+      "id": "dawn",
+      "name": "晨",
+      "range": "06:00–10:00",
+      "slots": [
+        4,
+        5
+      ],
+      "tone": "#102030"
+    },
+    {
+      "id": "day",
+      "name": "昼",
+      "range": "10:00–16:00",
+      "slots": [
+        6,
+        7,
+        8
+      ],
+      "tone": "#13263a"
+    },
+    {
+      "id": "dusk",
+      "name": "暮",
+      "range": "16:00–22:00",
+      "slots": [
+        9,
+        10,
+        11
+      ],
+      "tone": "#1b2038"
+    }
+  ],
+  "limits": {
+    "day": {
+      "value": 65.0,
+      "slots": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "label": "昼间限值 65"
+    },
+    "night": {
+      "value": 55.0,
+      "slots": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "label": "夜间限值 55"
+    }
+  },
+  "bands": [
+    {
+      "id": "low",
+      "name": "低频",
+      "range": "<250 Hz",
+      "max": 250
+    },
+    {
+      "id": "mid",
+      "name": "中频",
+      "range": "250–2000 Hz",
+      "max": 2000
+    },
+    {
+      "id": "high",
+      "name": "高频",
+      "range": "≥2000 Hz",
+      "max": null
+    }
+  ]
+}

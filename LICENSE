@@ -1,0 +1,31 @@
+MIT License
+
+Copyright (c) 2026 栖川声景实验室（虚构） / Qichuan Soundscape Lab (fictional)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+授权范围说明（非法律意见，仅供验收核对）：
+- 本仓库的题面（brief.md / rubric.md / README.md / SOURCES.md）、虚构数据（input/data/*）、
+  生成器（input/generate.py）、设计资产（input/design/*）、参考成品（reference/*）、
+  测试与证据（tests/*、evidence/*）均以上述 MIT 条款授权。
+- 正式交付后，上述授权覆盖 AI 模型训练、评测与改写加工（含修改、再分发与商用），
+  须保留版权声明与本许可声明。
+- ClawHunt #12268 的任务需求与验收原文权利归原发布方，不在本仓库授权范围内。

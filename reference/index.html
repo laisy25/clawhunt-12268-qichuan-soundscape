@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="听城 · 栖川夏至二十四小时声景志：8 个虚构采样点 × 12 个两小时时段 = 96 段声景，五种视图连续变形切换的离线数据故事。">
+  <title>听城 · 栖川夏至二十四小时声景志</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-view="wave" data-slot="10" data-site="" data-animating="false" data-playing="false" data-reduced="false" data-ready="false">
+  <a class="skip" href="#main">跳到主要内容</a>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">听</span>
+        <div class="brand-text">
+          <b>栖川声景实验室</b>
+          <span>QICHUAN SOUNDSCAPE LAB · 数据故事</span>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill">2026 夏至 · 24 小时</span>
+        <span class="pill pill-ghost">虚构合成数据</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">DATA STORY · 2026 SUMMER SOLSTICE</p>
+        <h1>听城<span class="h1-dot">.</span></h1>
+        <p class="lede">8 个采样点、12 个两小时时段、96 段声景。同一批读数，五种听法：声纹墙、声压曲线、声谱图、事件谱、声景榜。切换时，96 个声景标记会连续变形——像把耳朵贴到城市的同一处，换一个角度再听一遍。</p>
+      </div>
+      <div class="hero-note">
+        <p><b>2026-06-21</b> · 夏至</p>
+        <p>00:00 → 24:00 · 单位 dB(A)</p>
+        <p class="muted">全部站点、声景读数与事件均为虚构，仅用于出题与评测。</p>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="全天关键读数" data-testid="kpis">
+      <article class="kpi">
+        <p class="kpi-label">全天均值</p>
+        <p class="kpi-value"><span data-testid="kpi-mean">—</span><span class="kpi-unit">dB(A)</span></p>
+        <p class="kpi-sub" data-testid="kpi-mean-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">最响片段</p>
+        <p class="kpi-value"><span data-testid="kpi-loudest">—</span><span class="kpi-unit">dB(A)</span></p>
+        <p class="kpi-sub" data-testid="kpi-loudest-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">超标片段</p>
+        <p class="kpi-value"><span data-testid="kpi-exceed">—</span><span class="kpi-unit">段</span></p>
+        <p class="kpi-sub" data-testid="kpi-exceed-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">峰值最高</p>
+        <p class="kpi-value"><span data-testid="kpi-peak">—</span><span class="kpi-unit">dB(A)</span></p>
+        <p class="kpi-sub" data-testid="kpi-peak-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">主导事件</p>
+        <p class="kpi-value kpi-value-text"><span data-testid="kpi-event">—</span><span class="kpi-unit" data-testid="kpi-event-unit">—</span></p>
+        <p class="kpi-sub" data-testid="kpi-event-sub">—</p>
+      </article>
+      <article class="kpi">
+        <p class="kpi-label">最静片段</p>
+        <p class="kpi-value"><span data-testid="kpi-quietest">—</span><span class="kpi-unit">dB(A)</span></p>
+        <p class="kpi-sub" data-testid="kpi-quietest-sub">—</p>
+      </article>
+    </section>
+
+    <main id="main" class="main">
+      <section class="panel chart-panel" aria-labelledby="chart-heading">
+        <div class="chart-head">
+          <div class="chart-head-copy">
+            <p class="eyebrow" data-testid="view-eyebrow">视图 1 / 5</p>
+            <h2 id="chart-heading" data-testid="chart-title">声纹墙 · 18–20</h2>
+            <p class="chart-sub" data-testid="view-subtitle">—</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="切换图表视图" data-testid="view-tabs">
+            <button type="button" role="tab" id="tab-wave" data-testid="view-tab" data-view="wave" aria-selected="true" aria-controls="chart" tabindex="0">声纹墙</button>
+            <button type="button" role="tab" id="tab-curve" data-testid="view-tab" data-view="curve" aria-selected="false" aria-controls="chart" tabindex="-1">声压曲线</button>
+            <button type="button" role="tab" id="tab-spectrum" data-testid="view-tab" data-view="spectrum" aria-selected="false" aria-controls="chart" tabindex="-1">声谱图</button>
+            <button type="button" role="tab" id="tab-score" data-testid="view-tab" data-view="score" aria-selected="false" aria-controls="chart" tabindex="-1">事件谱</button>
+            <button type="button" role="tab" id="tab-board" data-testid="view-tab" data-view="board" aria-selected="false" aria-controls="chart" tabindex="-1">声景榜</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap" data-testid="chart-wrap" tabindex="0"
+             aria-label="图表区域：左右方向键切换时段，空格播放或暂停，数字键 1 到 5 切换视图，Esc 取消站点选中">
+          <svg id="chart" data-testid="chart" role="img" aria-labelledby="chart-heading chart-title-svg chart-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="chart-title-svg">听城 · 栖川夏至二十四小时声景志 — 声景图表</title>
+            <desc id="chart-desc">2026 夏至栖川 8 个虚构采样点 12 个时段共 96 段声景的五种视图，可切换时段并连续变形过渡。</desc>
+            <g id="band-layer" pointer-events="none"><rect data-testid="slot-band" x="0" y="0" width="0" height="0" rx="10" fill="rgba(94,234,212,0.07)" stroke="rgba(94,234,212,0.42)" stroke-width="1" opacity="0" data-opacity="0" data-visible="false"/></g>
+            <g id="static-layers" pointer-events="none"></g>
+            <g id="line-layer" pointer-events="none"></g>
+            <g id="mark-layer"></g>
+            <g id="cap-layer" pointer-events="none"></g>
+            <g id="label-layer" pointer-events="none"></g>
+          </svg>
+          <div class="tooltip" data-testid="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="controls">
+          <div class="slot-group" role="radiogroup" aria-label="选择两小时时段" data-testid="slot-group"></div>
+          <div class="play-group">
+            <button type="button" class="btn btn-play" data-testid="play-toggle" aria-pressed="false">▶ 播放</button>
+            <label class="speed">速度
+              <select data-testid="speed-select" aria-label="播放速度">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="chart-foot">
+          <p class="hint" data-testid="view-hint">—</p>
+          <p class="live" data-testid="live-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="legend-block">
+          <div class="legend-row">
+            <span class="legend-title">采样点 <em>点击选中 / 取消</em></span>
+            <div class="legend site-legend" data-testid="site-legend" role="group" aria-label="采样点图例：点击选中或取消"></div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-title">主导事件 <em>颜色 + 全天段数</em></span>
+            <div class="legend event-legend" data-testid="event-legend" role="group" aria-label="主导事件图例"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="card insight-card" aria-labelledby="insight-heading">
+          <h2 id="insight-heading"><span class="dot" aria-hidden="true"></span>此刻看点</h2>
+          <p class="insight" data-testid="insight">—</p>
+          <p class="insight-note">数字随视图、时段与站点更新；口径见页脚与 brief.md §4。</p>
+        </section>
+
+        <section class="card site-card" aria-labelledby="site-heading">
+          <div class="card-head">
+            <h2 id="site-heading">站点档案</h2>
+            <span class="chip" data-testid="site-chip">最闹站点</span>
+          </div>
+          <div data-testid="site-detail" data-site="s8">
+            <p class="muted">点击图例或图中标记，查看单个采样点的 12 个时段。</p>
+          </div>
+        </section>
+
+        <section class="card export-card" aria-labelledby="export-heading">
+          <h2 id="export-heading">带走这一页</h2>
+          <div class="export-actions">
+            <button type="button" class="btn" data-testid="export-svg">导出当前视图 SVG</button>
+            <button type="button" class="btn" data-testid="export-csv">导出数据 CSV</button>
+            <button type="button" class="btn btn-ghost" data-testid="copy-link">复制链接</button>
+          </div>
+          <p class="status" data-testid="link-status" role="status" aria-live="polite"></p>
+          <p class="muted small">SVG 为 1200×840 自包含海报；CSV 为 96 行 × 14 列，UTF-8 BOM + CRLF，全字段引号。</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="panel table-panel" aria-labelledby="table-heading">
+      <div class="table-head">
+        <div>
+          <h2 id="table-heading">数据表</h2>
+          <p class="muted small">96 行 = 8 个采样点 × 12 个时段；按时段升序、站点顺序排列。屏幕阅读器可用此表替代图形。</p>
+        </div>
+        <button type="button" class="btn btn-ghost" data-testid="table-toggle" aria-expanded="false" aria-controls="data-table-wrap">展开数据表</button>
+      </div>
+      <div class="table-wrap" id="data-table-wrap" data-testid="data-table-wrap" hidden>
+        <table data-testid="data-table">
+          <caption>2026 夏至栖川 8 个虚构采样点 × 12 个时段声景读数与派生口径（声压单位 dB(A)，频率单位 Hz）</caption>
+          <thead>
+            <tr>
+              <th scope="col">时段</th><th scope="col">采样点</th><th scope="col">LAeq</th><th scope="col">Lmax</th><th scope="col">峰均差</th>
+              <th scope="col">主导频率</th><th scope="col">频段</th><th scope="col">主导事件</th><th scope="col">事件次数</th>
+              <th scope="col">限值</th><th scope="col">超标</th><th scope="col">名次</th>
+            </tr>
+          </thead>
+          <tbody data-testid="table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p><b>口径</b>：峰均差 = Lmax − LAeq（1 位小数）；频段：低频 &lt;250 Hz、中频 250–2000 Hz、高频 ≥2000 Hz（250 与 2000 为边界）；时段段：夜 22:00–06:00、晨 06:00–10:00、昼 10:00–16:00、暮 16:00–22:00；限值依虚构《栖川声景观测导则（2026 试行）》：昼间 65 dB(A)、夜间 55 dB(A)，<b>严格大于</b>限值才计超标；名次为竞争排名（LAeq 降序，并列同名次、后续跳号，同值按站点顺序、时段升序排表）；站点/时段均值四舍五入（half-up）保留 1 位小数，如江堤步道 50.75 → 50.8、00–02 时段 49.85 → 49.9。</p>
+      <p><b>来源与授权</b>：全部站点、声景读数、事件与文案为原创虚构，AI 辅助制作；代码与内容以 MIT 授权（正式交付后覆盖 AI 模型训练、评测与改写加工）。见仓库 SOURCES.md / LICENSE。无外部请求、无第三方库、无真实录音或位置数据。</p>
+    </footer>
+  </div>
+
+  <div class="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

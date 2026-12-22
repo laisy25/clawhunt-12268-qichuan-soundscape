@@ -1,0 +1,60 @@
+{
+  "events": [
+    {
+      "id": "traffic",
+      "name": "车流",
+      "short": "车",
+      "color": "#ff6b6b",
+      "desc": "机动车通行、怠速与鸣笛"
+    },
+    {
+      "id": "voices",
+      "name": "人声",
+      "short": "人",
+      "color": "#fbbf24",
+      "desc": "交谈、叫卖、呼喊与人群"
+    },
+    {
+      "id": "insects",
+      "name": "虫鸣",
+      "short": "虫",
+      "color": "#2dd4bf",
+      "desc": "蟋蟀、蝉与夜间鸣虫"
+    },
+    {
+      "id": "water",
+      "name": "水声",
+      "short": "水",
+      "color": "#38bdf8",
+      "desc": "江流、拍岸与码头水声"
+    },
+    {
+      "id": "birds",
+      "name": "鸟鸣",
+      "short": "鸟",
+      "color": "#a3e635",
+      "desc": "晨昏鸟类的鸣叫"
+    },
+    {
+      "id": "construction",
+      "name": "施工",
+      "short": "工",
+      "color": "#fb923c",
+      "desc": "机械作业、敲击与短时高尖峰"
+    },
+    {
+      "id": "music",
+      "name": "音乐",
+      "short": "乐",
+      "color": "#c084fc",
+      "desc": "露天演出、店铺与渡口播放的音乐"
+    },
+    {
+      "id": "wind",
+      "name": "风叶",
+      "short": "风",
+      "color": "#cbd5e1",
+      "desc": "风穿过竹叶、梧桐与旗绳"
+    }
+  ]
+}
