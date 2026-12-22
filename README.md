@@ -88,6 +88,9 @@ python -m pytest -q
 
 | 需求条目（brief） | 自动断言 | 证据（可肉眼核对） |
 | --- | --- | --- |
+| R1 五视图 + 口径 + 读数（KPI/看点/档案/数据表） | `test_data_integrity_and_schema`、`test_oracle_boundaries_ties_and_limits`、`test_oracle_formats_and_kpis`、`test_default_state_and_kpis`、`test_insights_match_oracle_all_views`、`test_site_detail_all_sites`、`test_data_table_matches_oracle` | `evidence/oracle.txt`、`desktop-wave.png`、`desktop-board-s5.png`、`export-sample.csv` |
+| R2 连续变形 + 交互 + 播放 + 键盘 + 深链 | `test_transition_continuity_and_timing`、`test_transition_interruption_and_rapid_switch`、`test_transition_all_pairs`、`test_slot_transition_midframe`、`test_site_selection_and_highlight_all_views`、`test_tooltip_content_and_hide`、`test_keyboard_tabs_slots_and_shortcuts`、`test_play_pause_speed_and_loop`、`test_reduced_motion_instant`、`test_hash_deeplink_and_history`、`test_dom_identity_and_mark_inventory` | `evidence/tests.txt`、`desktop-wave-slot9.png`、`desktop-curve-s5.png`、`rubric.md` 八·8 |
+| R3 导出 + 手机 + 无障碍 + 工程质量 | `test_export_svg_wave`、`test_export_svg_all_views`、`test_export_csv_exact`、`test_copy_link_and_fallback`、`test_mobile_layout_and_touch`、`test_desktop_viewport_layout`、`test_accessibility_contract`、`test_resize_relayout`、`test_offline_boot_no_network` | `evidence/export-*.svg`、`export-sample.csv`、`export-*-render.png`、`mobile-*-full.png` |
 | §4.1–4.4 数据与口径（96 行、并列、严格大于、频段、half-up） | `test_data_integrity_and_schema`、`test_oracle_boundaries_ties_and_limits`、`test_oracle_formats_and_kpis` | `evidence/oracle.txt` §一–§九；`evidence/export-sample.csv` |
 | §4.5 五视图几何（声纹墙/曲线/声谱/事件谱/榜单） | `test_wave_geometry_matches_oracle`、`test_curve_geometry_matches_oracle`、`test_spectrum_geometry_matches_oracle`、`test_score_geometry_matches_oracle`、`test_board_geometry_ties_and_labels` | `evidence/desktop-{wave,curve,spectrum,score,board}.png` |
 | §4.6 选中/色带/透明度 | `test_slot_switch_and_band`、`test_site_selection_and_highlight_all_views` | `evidence/desktop-wave-slot9.png`、`desktop-curve-s5.png`、`desktop-board-s5.png` |
@@ -125,6 +128,8 @@ python input/generate.py --check && python input/design/make_design.py --check &
 | Linux / macOS + Chromium | 未实跑（本单不含项） | 无对应环境；纯静态页面，按上方「一步判定」复跑预期 44 passed；不伪造记录 |
 | Firefox / WebKit | 未实跑（本单不含项） | `tests/` 只驱动 Chromium；可手动按 §二 最小验收 |
 | 真机 / Docker / 云 CI | 未实跑（本单不含项） | 本机无容器；任务不要求；参考成品零构建、无需容器 |
+
+**Python 版本与 `file://` 兼容说明**：**Python 3.14.0 为实测推荐版本**（pytest 9.2.0 / Playwright 1.62.0 / Pillow 均在 3.14 实跑）；脚本只用标准库与上述测试依赖，预期 3.11/3.12 兼容（未实跑，遇问题以 3.14 为准）。参考成品在 Chromium 的 `file://` 下以严格 CSP（`style-src 'self'; script-src 'self'`）加载同目录 5 个文件正常；若其他浏览器/环境限制 `file://` 的同源脚本或样式（CORS/CSP 行为差异），改用 `python -m http.server 8046 --bind 127.0.0.1` 访问 `http://127.0.0.1:8046/reference/` 即可，功能与断言不变。
 
 **跨环境说明（为什么未跑 Linux/macOS/Firefox/WebKit；本单不含项）**：本机为 Windows 11 + Chromium 151，无 Linux/macOS 与 Firefox/WebKit 运行环境；任务要求本机等价实跑、不要求 Docker/CI，因此**如实声明未跑而不伪造记录**；Linux/macOS、Firefox/WebKit、真机、Docker/云 CI 均属**本单不含项**。参考成品为纯静态 HTML/CSS/JS（无平台相关代码），**已验证边界 = Windows 11 + Chromium 151**；其他平台/浏览器不在本单验收范围（不承诺）。他机复跑前置：Python ≥3.10（本包在 3.14 验证）、pytest 9.2.0、Playwright 1.62.0、Pillow；Linux/macOS 把命令里的 `python` 换成 `python3`，其余相同，预期同样 `44 passed`；Firefox/WebKit 未纳入自动断言（`tests/` 只驱动 Chromium），如需跨浏览器验收，请以 `reference/index.html` 手动核对 §二 最小验收步骤，或只跑纯浏览器 5 步（不依赖 Python 包）。
 
