@@ -487,23 +487,34 @@ def test_design_assets_and_tokens():
 
 
 def test_identify_and_dedup():
-    """验收 5：三列指纹 + 跨题包逐文件比对；与同批已交题包不重复。"""
+    """验收 5：三列指纹 + 逐文件 SHA-256 + 第三方复核入口；与同批已交题包不重复。"""
     r = run_py("identify.py")
     assert r.returncode == 0, r.stderr
     ident = json.loads(r.stdout)
     assert set(ident.keys()) == {"brief", "data", "key"} and all(len(v) == 64 for v in ident.values())
-    siblings = sorted(p for p in (ROOT.parent).glob("clawhunt-*") if p.is_dir() and p.name != ROOT.name)
-    assert len(siblings) >= 7, f"同批题包只有 {len(siblings)} 个"
-    for sib in siblings:
-        rr = run_py("identify.py", str(sib))
-        if "结构不匹配" in rr.stdout:
-            continue  # 非本系列题包（旧交付结构不同），不参与三列指纹比对
-        assert rr.returncode == 0, f"与 {sib.name} 指纹冲突：{rr.stdout}"
-        assert "没有相同指纹" in rr.stdout
     cc = file_text("evidence/cross-check.txt")
     assert "逐字节相同文件合计 0 个" in cc, "cross-check 结论应为 0 个逐字节相同"
-    for sib in siblings:
-        assert sib.name in cc, f"cross-check.txt 未列 {sib.name}"
+    dedup = file_text("evidence/dedup.txt")
+    for token in ["brief = ", "data  = ", "key   = ", "0 个相同", "逐字节相同 0 个"]:
+        assert token in dedup, f"evidence/dedup.txt 缺 {token}"
+    siblings = sorted(p for p in (ROOT.parent).glob("clawhunt-*") if p.is_dir() and p.name != ROOT.name)
+    if len(siblings) >= 7:
+        # 同批题包在场：逐包跑三列指纹 + 第三方复核入口
+        for sib in siblings:
+            rr = run_py("identify.py", str(sib))
+            if "结构不匹配" in rr.stdout:
+                continue  # 非本系列题包（旧交付结构不同），不参与三列指纹比对
+            assert rr.returncode == 0, f"与 {sib.name} 指纹冲突：{rr.stdout}"
+            assert "没有相同指纹" in rr.stdout
+            assert sib.name in cc, f"cross-check.txt 未列 {sib.name}"
+        rd = run_py("tests/dedup.py", "--others", *[str(s) for s in siblings])
+        assert rd.returncode == 0, f"tests/dedup.py 命中重复：{rd.stdout}"
+        assert "0 个相同" in rd.stdout and "合计命中 0 处" in rd.stdout
+    else:
+        # fresh clone 环境（无同批目录）：以证据中已记录的比对清单为准
+        assert cc.count("逐字节相同 0 个") >= 7, "fresh clone 中 cross-check.txt 应保留逐包 0 相同记录"
+        rs = run_py("tests/dedup.py", "--self")
+        assert rs.returncode == 0 and ident["key"] in rs.stdout
     # 证据中的指纹与当前文件一致
     ev = json.loads(file_text("evidence/identify.txt"))
     assert ev == ident, "evidence/identify.txt 与当前指纹不一致"
@@ -517,7 +528,7 @@ def test_evidence_bundle():
     """验收 2/3/4：证据齐全且与磁盘一致（tests.txt、截图、导出样例、oracle、指纹、清单、汇总）。"""
     ev = ROOT / "evidence"
     required = [
-        "tests.txt", "oracle.txt", "identify.txt", "cross-check.txt", "summary.md", "MANIFEST.sha256",
+        "tests.txt", "oracle.txt", "identify.txt", "cross-check.txt", "dedup.txt", "summary.md", "MANIFEST.sha256",
         "desktop-wave.png", "desktop-curve.png", "desktop-spectrum.png", "desktop-score.png", "desktop-board.png",
         "desktop-wave-slot9.png", "desktop-curve-s5.png", "desktop-board-s5.png",
         "mobile-wave-full.png", "mobile-board-full.png", "mobile-score-full.png",

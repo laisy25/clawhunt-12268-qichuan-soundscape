@@ -35,7 +35,7 @@
 - 环境：Windows 11 x64、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（Chromium 151.0.7922.34，headless）、Pillow；`offline=True` 断网上下文。
 - 导出样例：SVG 1200×840（`export-wave-h10.svg` 等 5 件 + 渲染图）、CSV **96 行 × 14 列**（`export-sample.csv`，UTF-8 BOM + CRLF + 全字段引号）。
 - 截图：桌面五视图 + 换时段 + 选站点（8 张）、手机全页（3 张，390×844 @2x）；渲染图 2 张。
-- 去重：`evidence/cross-check.txt` 对 `deliveries/` 下同批题包逐文件 SHA-256，**逐字节相同 0 个**；`identify.py` 三列指纹无相同项。
+- 去重：`evidence/cross-check.txt` 对 `deliveries/` 下同批题包逐文件 SHA-256，**逐字节相同 0 个**；`tests/dedup.py --others <同批目录>` 一条命令复核（三列指纹 + 逐字节，0 个相同），结果见 `evidence/dedup.txt`（对照 53 个同批题包，合计命中 0 处）；`identify.py` 三列指纹无相同项。
 - 未验证范围：Linux / macOS、Firefox / WebKit、真机、Docker / 云 CI 未实跑（本机无对应环境，任务不要求）；参考成品为纯静态页面，验收方按 README「一步判定」复跑即可。
 
 ## 5. 授权与合规
@@ -47,4 +47,4 @@
 
 ## 6. 交付清单（evidence/）
 
-`tests.txt`、`oracle.txt`、`identify.txt`、`cross-check.txt`、`summary.md`、`MANIFEST.sha256`、`desktop-{wave,curve,spectrum,score,board}.png`、`desktop-wave-slot9.png`、`desktop-curve-s5.png`、`desktop-board-s5.png`、`mobile-{wave,board,score}-full.png`、`export-{wave-h10,curve-h09,spectrum-h08,score-h09,board-h10}.svg`、`export-sample.csv`、`export-{wave,board}-render.png`。
+`tests.txt`、`oracle.txt`、`identify.txt`、`cross-check.txt`、`dedup.txt`、`summary.md`、`MANIFEST.sha256`、`desktop-{wave,curve,spectrum,score,board}.png`、`desktop-wave-slot9.png`、`desktop-curve-s5.png`、`desktop-board-s5.png`、`mobile-{wave,board,score}-full.png`、`export-{wave-h10,curve-h09,spectrum-h08,score-h09,board-h10}.svg`、`export-sample.csv`、`export-{wave,board}-render.png`。

@@ -15,7 +15,7 @@
 | 3 参考成品 | `reference/` | 离线可运行：`index.html` + `styles.css` + `data.js` + `engine.js`（纯函数口径与布局）+ `app.js`（过渡/交互/导出）；无构建、无外链、无第三方库、严格 CSP | 验收方 |
 | 4 验收 rubric | `rubric.md` | 36 项「是 / 否」判定：视觉 V1–V8、功能 F1–F12、定量 Q1–Q10、来源 S1–S6；含反例、验收原文对照、需求→测试映射、P0 达标线、关键边界样例 | 验收方 |
 
-支撑材料：`tests/test_story.py`（44 项：12 项题包/数据 + 32 项离线 Playwright）、`tests/oracle.py`（独立复算）、`tests/conftest.py`（离线夹具 + 虚拟时钟）、`tests/capture_evidence.py`、`tests/dump_oracle.py`、`tests/manifest.py`、`tests/cross_check.py`、`identify.py`、`evidence/`、`SOURCES.md`、`LICENSE`。
+支撑材料：`tests/test_story.py`（44 项：12 项题包/数据 + 32 项离线 Playwright）、`tests/oracle.py`（独立复算）、`tests/conftest.py`（离线夹具 + 虚拟时钟）、`tests/capture_evidence.py`、`tests/dump_oracle.py`、`tests/manifest.py`、`tests/cross_check.py`、`tests/dedup.py`（第三方复核入口）、`identify.py`、`evidence/`、`SOURCES.md`、`LICENSE`。
 
 ## 二、启动参考成品
 
@@ -84,6 +84,19 @@ python -m pytest -q
 | 4 素材来源与授权（覆盖训练并允许改写） | `test_sources_license_and_compliance`、`test_design_assets_and_tokens`、`test_offline_boot_no_network` |
 | 5 属指定场景与题型、不与其他单重复 | `test_identify_and_dedup`、`test_data_reproducible_from_generator`、`test_data_integrity_and_schema` |
 
+**需求逐条 → 断言 / 截图（验收 2 速查）**：
+
+| 需求条目（brief） | 自动断言 | 证据（可肉眼核对） |
+| --- | --- | --- |
+| §4.1–4.4 数据与口径（96 行、并列、严格大于、频段、half-up） | `test_data_integrity_and_schema`、`test_oracle_boundaries_ties_and_limits`、`test_oracle_formats_and_kpis` | `evidence/oracle.txt` §一–§九；`evidence/export-sample.csv` |
+| §4.5 五视图几何（声纹墙/曲线/声谱/事件谱/榜单） | `test_wave_geometry_matches_oracle`、`test_curve_geometry_matches_oracle`、`test_spectrum_geometry_matches_oracle`、`test_score_geometry_matches_oracle`、`test_board_geometry_ties_and_labels` | `evidence/desktop-{wave,curve,spectrum,score,board}.png` |
+| §4.6 选中/色带/透明度 | `test_slot_switch_and_band`、`test_site_selection_and_highlight_all_views` | `evidence/desktop-wave-slot9.png`、`desktop-curve-s5.png`、`desktop-board-s5.png` |
+| §4.7 DOM 契约与图例 | `test_dom_identity_and_mark_inventory`、`test_legend_event_order_and_slot_buttons`、`test_caps_lines_labels_visibility` | `evidence/oracle.txt` §十；页面 `data-testid` 清单见 brief §4.7 |
+| §4.8 动效/打断/播放/减少动态 | `test_transition_continuity_and_timing`、`test_transition_interruption_and_rapid_switch`、`test_play_pause_speed_and_loop`、`test_reduced_motion_instant`、`test_transition_all_pairs`、`test_slot_transition_midframe` | `evidence/tests.txt` 实跑输出；`rubric.md` 八·8 打断手测步骤 |
+| §4.9 看点/站点档案/tooltip | `test_insights_match_oracle_all_views`、`test_site_detail_all_sites`、`test_tooltip_content_and_hide` | `evidence/oracle.txt`；`desktop-board-s5.png` 右侧档案 |
+| §4.10–4.11 深链/复制/导出/数据表 | `test_hash_deeplink_and_history`、`test_copy_link_and_fallback`、`test_export_svg_wave`、`test_export_svg_all_views`、`test_export_csv_exact`、`test_data_table_matches_oracle` | `evidence/export-*.svg`、`export-sample.csv`、`export-*-render.png` |
+| §4.12 手机/桌面/无障碍/重排/严格 CSP | `test_mobile_layout_and_touch`、`test_desktop_viewport_layout`、`test_accessibility_contract`、`test_resize_relayout`、`test_offline_boot_no_network` | `evidence/mobile-{wave,board,score}-full.png`、`desktop-*.png` |
+
 **离线验收说明**：成品本身零依赖，只要 Chromium 即可打开；只有跑自动检查才需要 Python 包与 Chromium。首次安装需联网，或使用离线缓存：在有网机器 `python -m pip download pytest==9.2.0 playwright==1.62.0 pillow -d wheels/`，再在干净机器 `python -m pip install --no-index --find-links wheels pytest==9.2.0 playwright==1.62.0 pillow`；Chromium 可预先放在 `PLAYWRIGHT_BROWSERS_PATH` 指向的缓存目录（`python -m playwright install chromium` 也会写入该目录）。
 
 **验证环境与「干净环境」定义**：Windows 11 x64（无容器）、Python 3.14.0、pytest 9.2.0、Playwright 1.62.0（自带 Chromium 151.0.7922.34，headless）、`offline=True` 断网上下文、全新 clone/解压目录、无额外环境变量与本地缓存。fresh clone 复核（`git clone --depth 1` 到新目录）：`manifest --check`、`generate.py --check`、`make_design.py --check` 与 `python -m pytest -q` 均通过（44 passed）；原文与顶层目录树见 `evidence/tests.txt` 末尾。Linux / macOS、Firefox / WebKit、真机未实跑（见 `SOURCES.md` §5）。
@@ -104,7 +117,7 @@ python input/generate.py --check && python input/design/make_design.py --check &
 
 只做浏览器验收（不装 Python 包）：clone 后直接打开 `reference/index.html`，按 §二「最小启动验收」5 步核对读数与 Network；或运行 `python -m http.server 8046 --bind 127.0.0.1` 后访问 `http://127.0.0.1:8046/reference/`。
 
-**跨环境说明（为什么未跑 Linux/macOS/Firefox/WebKit）**：本机为 Windows 11 + Chromium 151，无 Linux/macOS 与 Firefox/WebKit 运行环境；任务要求本机等价实跑、不要求 Docker/CI，因此如实声明未跑而不伪造记录。参考成品为纯静态 HTML/CSS/JS（无平台相关代码）；验收方在 Linux/macOS 复跑只需执行上方「一步判定」命令（Linux 需 `python3`/`pip` 对应解释器），预期同样 `44 passed`；Firefox/WebKit 未纳入自动断言（`tests/` 只驱动 Chromium），若需跨浏览器验收，请以 `reference/index.html` 手动核对 §二 最小验收步骤。
+**跨环境说明（为什么未跑 Linux/macOS/Firefox/WebKit；本单不含项）**：本机为 Windows 11 + Chromium 151，无 Linux/macOS 与 Firefox/WebKit 运行环境；任务要求本机等价实跑、不要求 Docker/CI，因此**如实声明未跑而不伪造记录**；Linux/macOS、Firefox/WebKit、真机、Docker/云 CI 均属**本单不含项**。参考成品为纯静态 HTML/CSS/JS（无平台相关代码），**已验证边界 = Windows 11 + Chromium 151**。他机复跑前置：Python ≥3.10（本包在 3.14 验证）、pytest 9.2.0、Playwright 1.62.0、Pillow；Linux/macOS 把命令里的 `python` 换成 `python3`，其余相同，预期同样 `44 passed`；Firefox/WebKit 未纳入自动断言（`tests/` 只驱动 Chromium），如需跨浏览器验收，请以 `reference/index.html` 手动核对 §二 最小验收步骤，或只跑纯浏览器 5 步（不依赖 Python 包）。
 
 **交付与工期**：仓库已就绪，中标即可验收；正式交付后 24h 内配合验收，2 天内完成 1 轮修订。
 
@@ -116,6 +129,7 @@ python tests/dump_oracle.py                         # 重建 evidence/oracle.txt
 python input/design/make_design.py --check          # 设计稿与参考成品默认视图逐字节一致
 python tests/capture_evidence.py                    # 重建截图、导出样例、渲染图、identify.txt（需 Playwright）
 python tests/manifest.py                            # 重建 evidence/MANIFEST.sha256
+python tests/dedup.py --others ../clawhunt-* --out evidence/dedup.txt   # 第三方复核：三列指纹 + 逐文件 SHA-256（0 相同）
 ```
 
 - `input/generate.py` 用固定常量表生成 `input/data/*` 与 `reference/data.js`（无随机、无外部依赖）；`--check` 逐字节校验；`--print` 打印派生口径与关键读数。
@@ -129,6 +143,7 @@ python tests/manifest.py                            # 重建 evidence/MANIFEST.s
 - 视图家族：**声纹墙（声纹柱+峰值帽）/ 声压曲线（阶跃限值）/ 声谱图（时间×对数频率）/ 事件谱（事件×时段）/ 声景榜（96 段竞争排名横条）**——与同批题包的票房、潮汐、窑火、轨交、天文、宜居指数、精酿、风电等题材与视图家族均不同。
 - 视觉：**深夜听音室**——深墨蓝 `#08111f`、磷光薄荷 `#5eead4`、琥珀限值 `#fbbf24`、衬线标题 + 等宽数字；与同批题包的影院暖金、海洋蓝、窑火暖橙等视觉语言不同。
 - `evidence/cross-check.txt`：与 `deliveries/` 下全部同批题包逐文件 SHA-256 比对，**逐字节相同 0 个**；`identify.py` 三列指纹与同批题包无相同项。
+- **第三方复核一条命令**：`python tests/dedup.py --others <同批题包目录...>`（或自动发现 `../clawhunt-*`）——同时输出本包 `brief/data/key` 三列指纹、逐包指纹与逐字节比对、以及「0 个相同」判定；命中任一重复即退出 1。本包实跑结果见 `evidence/dedup.txt`（对照 53 个同批题包，合计命中 0 处）。
 
 ## 七、目录结构
 

@@ -1,3 +1,5 @@
+# 听城 · 栖川夏至二十四小时声景志（ClawHunt #12268）：逐字节保真，避免换行归一化影响 MANIFEST 哈希
 * -text
 *.png binary
 *.jpg binary
+*.csv -text
