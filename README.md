@@ -153,7 +153,7 @@ python tests/dedup.py --others ../clawhunt-* --out evidence/dedup.txt   # 第三
 - 视觉：**深夜听音室**——深墨蓝 `#08111f`、磷光薄荷 `#5eead4`、琥珀限值 `#fbbf24`、衬线标题 + 等宽数字；与同批题包的影院暖金、海洋蓝、窑火暖橙等视觉语言不同。
 - `evidence/cross-check.txt`：与 `deliveries/` 下全部同批题包逐文件 SHA-256 比对，**逐字节相同 0 个**；`identify.py` 三列指纹与同批题包无相同项。
 - **第三方复核一条命令**：`python tests/dedup.py --others <同批题包目录...>`（或自动发现 `../clawhunt-*`）——同时输出本包 `brief/data/key` 三列指纹、逐包指纹与逐字节比对、以及「0 个相同」判定；命中任一重复即退出 1。本包实跑结果见 `evidence/dedup.txt`（对照 53 个同批题包，合计命中 0 处）；逐包清单见 `evidence/dedup-matrix.csv`（题号 / 目录 / 场景选题 / 视图家族 / 三列指纹 / 逐字节相同数 / 判定 / 数据获取方式），可用 `python tests/dedup.py --others ../clawhunt-* --matrix evidence/dedup-matrix.csv` 复算。
-- **清单可逐件核验**：`evidence/MANIFEST.sha256` 覆盖包内全部 60 个文件（含 `evidence/` 下截图、SVG/CSV、渲染图、oracle、指纹、去重清单），每行 `<sha256>  <相对路径>`；`python tests/manifest.py --check` 逐件核对。
+- **清单可逐件核验**：`evidence/MANIFEST.sha256` 覆盖包内全部 61 个文件（含 `evidence/` 下截图、SVG/CSV、渲染图、oracle、指纹、去重清单），每行 `<sha256>  <相对路径>`；`python tests/manifest.py --check` 逐件核对。
 
 ## 七、目录结构
 
