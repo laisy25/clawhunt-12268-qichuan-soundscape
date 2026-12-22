@@ -35,9 +35,13 @@ def main():
     ap.add_argument("others", nargs="*")
     args = ap.parse_args()
     mine = collect(ROOT)
+    from datetime import datetime, timezone
     lines = [
         "# 跨题包逐文件 SHA-256 比对（去重核对）",
+        f"生成时间（UTC）：{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}",
         f"本包：{ROOT.name}，共 {len(mine)} 个文件（排除 .git / 缓存 / tmp 目录）",
+        f"范围：deliveries/ 下同批题包 {sum(1 for o in args.others if ((ROOT / o) if not Path(o).is_absolute() else Path(o)).is_dir())} 个目录（排除本包）；来源：本地同批交付副本（题号取自目录名）；获取方式：`git clone` / 本地交付目录，不抓取网络。",
+        "判定口径：路径相同且 SHA-256 相同才计入；逐字节相同 0 个 = 无复制；语义近似由验收方结合场景与机制人工判断。",
         "本包文件清单哈希见 evidence/MANIFEST.sha256；本表只列逐字节相同的文件。",
         "",
         "比对对象与结果：",

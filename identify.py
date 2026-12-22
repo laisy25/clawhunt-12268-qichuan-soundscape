@@ -1,5 +1,11 @@
 """题目指纹：从 brief.md 与 input/data/ 计算三列 SHA-256；可传入其他同结构题包核对精确重复。
 
+口径（可跨题包复算）：
+  brief = SHA-256(brief.md)
+  data  = SHA-256(input/data/ 下全部文件按相对路径排序后逐字节拼接)
+  key   = SHA-256(brief hex + data hex)
+任一列相同即判重复；缺少 brief.md 或 input/data/ 的旧题包会被判「结构不匹配，跳过」。
+
 用法：
     python identify.py                 # 输出本包 brief / data / key 三列 SHA-256
     python identify.py ../另一题包     # 若 brief / data / key 有相同项，打印匹配并退出 1
@@ -12,21 +18,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DATA_FILES = [
-    "input/data/sites.json",
-    "input/data/events.json",
-    "input/data/slots.json",
-    "input/data/meta.json",
-    "input/data/soundscape.csv",
-]
 
 
 def identify(root):
     root = Path(root)
     brief = root / "brief.md"
-    files = [root / rel for rel in DATA_FILES]
-    if not brief.is_file() or not all(p.is_file() for p in files):
-        raise ValueError("需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv")
+    data_dir = root / "input" / "data"
+    files = sorted(p for p in data_dir.rglob("*") if p.is_file()) if data_dir.is_dir() else []
+    if not brief.is_file() or not files:
+        raise ValueError("需要 brief.md 与 input/data/ 下的原始数据文件")
     b = hashlib.sha256(brief.read_bytes()).hexdigest()
     d = hashlib.sha256(b"".join(p.read_bytes() for p in files)).hexdigest()
     k = hashlib.sha256((b + d).encode("ascii")).hexdigest()

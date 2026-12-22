@@ -38,7 +38,7 @@
 
 - **三列指纹**（`identify.py`）：`brief` = SHA-256(`brief.md`)；`data` = SHA-256(`input/data/{sites,events,slots,meta}.json` + `soundscape.csv` 按序拼接)；`key` = SHA-256(`brief` hex + `data` hex)。任一列相同即判重复。
 - **逐文件比对**（`tests/cross_check.py`）：对 `deliveries/` 下全部同批题包逐文件 SHA-256，路径与哈希同时相同才计入；结果见 `evidence/cross-check.txt`，**逐字节相同 0 个**。
-- **第三方复核入口**（`tests/dedup.py`）：`python tests/dedup.py --others <同批题包目录...>` 同时输出本包三列指纹、逐包指纹/逐字节比对与「0 个相同」判定，命中任一重复即退出 1；本包实跑见 `evidence/dedup.txt`（对照 53 个同批题包，合计命中 0 处）。
+- **第三方复核入口**（`tests/dedup.py`）：`python tests/dedup.py --others <同批题包目录...> --matrix evidence/dedup-matrix.csv` 同时输出本包三列指纹、逐包指纹/逐字节比对与「0 个相同」判定，命中任一重复即退出 1；本包实跑见 `evidence/dedup.txt`（对照 53 个同批题包，合计命中 0 处）与 `evidence/dedup-matrix.csv`（逐包：题号 / 目录 / 场景选题 / 视图家族 / 三列指纹 / 逐字节相同数 / 判定 / 数据获取方式）。同批题包来源：`deliveries/` 本地交付副本，题号取自目录名，不抓取网络；`cross-check.txt` / `dedup.txt` 均写明生成时间（UTC）、范围与判定口径。
 - **语义差异（五维）**：
   1. **选题**：城市声景 / 24 小时声环境（同批：票房、潮汐、窑火、轨交、天文、宜居指数、精酿、风电等）；
   2. **场景**：虚构「栖川声景实验室」夏至声景普查（8 采样点 × 12 时段）；

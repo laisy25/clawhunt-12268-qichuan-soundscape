@@ -117,7 +117,16 @@ python input/generate.py --check && python input/design/make_design.py --check &
 
 只做浏览器验收（不装 Python 包）：clone 后直接打开 `reference/index.html`，按 §二「最小启动验收」5 步核对读数与 Network；或运行 `python -m http.server 8046 --bind 127.0.0.1` 后访问 `http://127.0.0.1:8046/reference/`。
 
-**跨环境说明（为什么未跑 Linux/macOS/Firefox/WebKit；本单不含项）**：本机为 Windows 11 + Chromium 151，无 Linux/macOS 与 Firefox/WebKit 运行环境；任务要求本机等价实跑、不要求 Docker/CI，因此**如实声明未跑而不伪造记录**；Linux/macOS、Firefox/WebKit、真机、Docker/云 CI 均属**本单不含项**。参考成品为纯静态 HTML/CSS/JS（无平台相关代码），**已验证边界 = Windows 11 + Chromium 151**。他机复跑前置：Python ≥3.10（本包在 3.14 验证）、pytest 9.2.0、Playwright 1.62.0、Pillow；Linux/macOS 把命令里的 `python` 换成 `python3`，其余相同，预期同样 `44 passed`；Firefox/WebKit 未纳入自动断言（`tests/` 只驱动 Chromium），如需跨浏览器验收，请以 `reference/index.html` 手动核对 §二 最小验收步骤，或只跑纯浏览器 5 步（不依赖 Python 包）。
+**验收环境矩阵与已验证边界**：
+
+| 环境 | 状态 | 说明 |
+| --- | --- | --- |
+| Windows 11 x64 + Chromium 151.0.7922.34（headless） | **已验证** | 44 项测试、`file://` 零请求、截图与导出均在本环境实跑（`evidence/tests.txt`） |
+| Linux / macOS + Chromium | 未实跑（本单不含项） | 无对应环境；纯静态页面，按上方「一步判定」复跑预期 44 passed；不伪造记录 |
+| Firefox / WebKit | 未实跑（本单不含项） | `tests/` 只驱动 Chromium；可手动按 §二 最小验收 |
+| 真机 / Docker / 云 CI | 未实跑（本单不含项） | 本机无容器；任务不要求；参考成品零构建、无需容器 |
+
+**跨环境说明（为什么未跑 Linux/macOS/Firefox/WebKit；本单不含项）**：本机为 Windows 11 + Chromium 151，无 Linux/macOS 与 Firefox/WebKit 运行环境；任务要求本机等价实跑、不要求 Docker/CI，因此**如实声明未跑而不伪造记录**；Linux/macOS、Firefox/WebKit、真机、Docker/云 CI 均属**本单不含项**。参考成品为纯静态 HTML/CSS/JS（无平台相关代码），**已验证边界 = Windows 11 + Chromium 151**；其他平台/浏览器不在本单验收范围（不承诺）。他机复跑前置：Python ≥3.10（本包在 3.14 验证）、pytest 9.2.0、Playwright 1.62.0、Pillow；Linux/macOS 把命令里的 `python` 换成 `python3`，其余相同，预期同样 `44 passed`；Firefox/WebKit 未纳入自动断言（`tests/` 只驱动 Chromium），如需跨浏览器验收，请以 `reference/index.html` 手动核对 §二 最小验收步骤，或只跑纯浏览器 5 步（不依赖 Python 包）。
 
 **交付与工期**：仓库已就绪，中标即可验收；正式交付后 24h 内配合验收，2 天内完成 1 轮修订。
 
@@ -143,7 +152,8 @@ python tests/dedup.py --others ../clawhunt-* --out evidence/dedup.txt   # 第三
 - 视图家族：**声纹墙（声纹柱+峰值帽）/ 声压曲线（阶跃限值）/ 声谱图（时间×对数频率）/ 事件谱（事件×时段）/ 声景榜（96 段竞争排名横条）**——与同批题包的票房、潮汐、窑火、轨交、天文、宜居指数、精酿、风电等题材与视图家族均不同。
 - 视觉：**深夜听音室**——深墨蓝 `#08111f`、磷光薄荷 `#5eead4`、琥珀限值 `#fbbf24`、衬线标题 + 等宽数字；与同批题包的影院暖金、海洋蓝、窑火暖橙等视觉语言不同。
 - `evidence/cross-check.txt`：与 `deliveries/` 下全部同批题包逐文件 SHA-256 比对，**逐字节相同 0 个**；`identify.py` 三列指纹与同批题包无相同项。
-- **第三方复核一条命令**：`python tests/dedup.py --others <同批题包目录...>`（或自动发现 `../clawhunt-*`）——同时输出本包 `brief/data/key` 三列指纹、逐包指纹与逐字节比对、以及「0 个相同」判定；命中任一重复即退出 1。本包实跑结果见 `evidence/dedup.txt`（对照 53 个同批题包，合计命中 0 处）。
+- **第三方复核一条命令**：`python tests/dedup.py --others <同批题包目录...>`（或自动发现 `../clawhunt-*`）——同时输出本包 `brief/data/key` 三列指纹、逐包指纹与逐字节比对、以及「0 个相同」判定；命中任一重复即退出 1。本包实跑结果见 `evidence/dedup.txt`（对照 53 个同批题包，合计命中 0 处）；逐包清单见 `evidence/dedup-matrix.csv`（题号 / 目录 / 场景选题 / 视图家族 / 三列指纹 / 逐字节相同数 / 判定 / 数据获取方式），可用 `python tests/dedup.py --others ../clawhunt-* --matrix evidence/dedup-matrix.csv` 复算。
+- **清单可逐件核验**：`evidence/MANIFEST.sha256` 覆盖包内全部 60 个文件（含 `evidence/` 下截图、SVG/CSV、渲染图、oracle、指纹、去重清单），每行 `<sha256>  <相对路径>`；`python tests/manifest.py --check` 逐件核对。
 
 ## 七、目录结构
 

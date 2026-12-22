@@ -47,4 +47,4 @@
 
 ## 6. 交付清单（evidence/）
 
-`tests.txt`、`oracle.txt`、`identify.txt`、`cross-check.txt`、`dedup.txt`、`summary.md`、`MANIFEST.sha256`、`desktop-{wave,curve,spectrum,score,board}.png`、`desktop-wave-slot9.png`、`desktop-curve-s5.png`、`desktop-board-s5.png`、`mobile-{wave,board,score}-full.png`、`export-{wave-h10,curve-h09,spectrum-h08,score-h09,board-h10}.svg`、`export-sample.csv`、`export-{wave,board}-render.png`。
+`tests.txt`、`oracle.txt`、`identify.txt`、`cross-check.txt`、`dedup.txt`、`dedup-matrix.csv`、`summary.md`、`MANIFEST.sha256`、`desktop-{wave,curve,spectrum,score,board}.png`、`desktop-wave-slot9.png`、`desktop-curve-s5.png`、`desktop-board-s5.png`、`mobile-{wave,board,score}-full.png`、`export-{wave-h10,curve-h09,spectrum-h08,score-h09,board-h10}.svg`、`export-sample.csv`、`export-{wave,board}-render.png`。

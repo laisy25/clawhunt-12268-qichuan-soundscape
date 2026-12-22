@@ -494,9 +494,31 @@ def test_identify_and_dedup():
     assert set(ident.keys()) == {"brief", "data", "key"} and all(len(v) == 64 for v in ident.values())
     cc = file_text("evidence/cross-check.txt")
     assert "逐字节相同文件合计 0 个" in cc, "cross-check 结论应为 0 个逐字节相同"
+    assert "生成时间（UTC）" in cc and "范围：" in cc and "判定口径" in cc, "cross-check.txt 应写明抓取时间、范围与判定口径"
     dedup = file_text("evidence/dedup.txt")
-    for token in ["brief = ", "data  = ", "key   = ", "0 个相同", "逐字节相同 0 个"]:
+    for token in ["brief = ", "data  = ", "key   = ", "0 个相同", "逐字节相同 0 个", "生成时间（UTC）", "范围："]:
         assert token in dedup, f"evidence/dedup.txt 缺 {token}"
+    # 去重比对清单：逐包一行，含题号/场景/视图家族/三列指纹/逐字节数/判定/来源
+    matrix = list(csv.DictReader(io.StringIO(file_text("evidence/dedup-matrix.csv"))))
+    assert len(matrix) >= 40, f"去重清单只有 {len(matrix)} 行"
+    assert list(matrix[0].keys()) == ["题号", "目录", "场景/选题", "视图家族", "brief_sha256", "data_sha256", "key_sha256", "逐字节相同文件数", "指纹相同", "判定", "数据获取方式"]
+    self_rows = [r for r in matrix if r["题号"] == "12268"]
+    assert len(self_rows) == 1 and self_rows[0]["判定"] == "本包"
+    for k in ("brief_sha256", "data_sha256", "key_sha256"):
+        assert len(self_rows[0][k]) == 64, f"本包行缺 {k}"
+    assert self_rows[0]["brief_sha256"] == ident["brief"] and self_rows[0]["data_sha256"] == ident["data"] and self_rows[0]["key_sha256"] == ident["key"]
+    others = [r for r in matrix if r["题号"] != "12268"]
+    assert len(others) >= 40
+    assert all(r["判定"] == "不重复" and r["逐字节相同文件数"] == "0" and r["指纹相同"] == "无" for r in others)
+    assert all(len(r[k]) == 64 for r in others for k in ("brief_sha256", "data_sha256", "key_sha256") if r[k])
+    known = {r["题号"]: r for r in others if r["题号"] in {"12267", "12269", "12271", "12272", "12274", "12275", "12277", "12278"}}
+    for tid in ["12267", "12269", "12271", "12272", "12274", "12275", "12277", "12278"]:
+        assert tid in known, f"去重清单缺同批题 {tid}"
+        assert "未分类" not in known[tid]["场景/选题"] and "未分类" not in known[tid]["视图家族"]
+        assert known[tid]["视图家族"] != "声纹墙 / 声压曲线 / 声谱图 / 事件谱 / 声景榜", f"#{tid} 与本包视图家族相同"
+        for k in ("brief_sha256", "data_sha256", "key_sha256"):
+            assert len(known[tid][k]) == 64, f"#{tid} 缺 {k}"
+        assert known[tid]["key_sha256"] != self_rows[0]["key_sha256"]
     siblings = sorted(p for p in (ROOT.parent).glob("clawhunt-*") if p.is_dir() and p.name != ROOT.name)
     if len(siblings) >= 7:
         # 同批题包在场：逐包跑三列指纹 + 第三方复核入口
@@ -528,7 +550,7 @@ def test_evidence_bundle():
     """验收 2/3/4：证据齐全且与磁盘一致（tests.txt、截图、导出样例、oracle、指纹、清单、汇总）。"""
     ev = ROOT / "evidence"
     required = [
-        "tests.txt", "oracle.txt", "identify.txt", "cross-check.txt", "dedup.txt", "summary.md", "MANIFEST.sha256",
+        "tests.txt", "oracle.txt", "identify.txt", "cross-check.txt", "dedup.txt", "dedup-matrix.csv", "summary.md", "MANIFEST.sha256",
         "desktop-wave.png", "desktop-curve.png", "desktop-spectrum.png", "desktop-score.png", "desktop-board.png",
         "desktop-wave-slot9.png", "desktop-curve-s5.png", "desktop-board-s5.png",
         "mobile-wave-full.png", "mobile-board-full.png", "mobile-score-full.png",
@@ -1163,10 +1185,10 @@ def test_transition_continuity_and_timing(clock_app):
     assert 0.35 < (mid["y"] - O.expected_layout("wave", 10, "", 962, 560)["marks"]["s1-h03"]["y"]) / (exp_board["s1-h03"]["y"] - O.expected_layout("wave", 10, "", 962, 560)["marks"]["s1-h03"]["y"]) < 0.9
     # 静态层交叉淡入淡出：中间两视图都有透明度
     assert 0 < app.static_opacity("wave") < 1 and 0 < app.static_opacity("board") < 1
-    app.run(400)
-    assert app.state()["animating"] == "true", "600ms 过渡不应提前结束"
-    app.run(120)
-    assert app.state()["animating"] == "false", "约 620ms 后应结束"
+    app.run(300)
+    assert app.state()["animating"] == "true", "500ms 时 600ms 过渡不应提前结束"
+    app.run(150)
+    assert app.state()["animating"] == "false", "约 650ms 后应结束"
     assert_marks_layout(app, "board", 10)
     assert app.static_opacity("wave") == 0 and app.static_opacity("board") == 1
     assert app.dom_identity_ok()

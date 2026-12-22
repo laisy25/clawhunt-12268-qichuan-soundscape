@@ -1,120 +1,68 @@
 # 第三方复核：三列指纹 + 逐文件 SHA-256 去重核对
+生成时间（UTC）：2026-12-22T14:53:08Z
 本包：clawhunt-12268
 brief = 590a1254b95953608070b3e661d63d1b12b16e3cc3c265c4905a89f19c2a6d70
-data  = 14785d117f21b46765d16dc5d0180bdb8dfbb860b3a0a9b5fa1121870756f6f9
-key   = 2387e39d6e1f70bd090179becea8284f51046b8d2fe04d25639a49d49a972148
+data  = d69dae2736df9eb362ae2e0ca4675a44b338f5aee9270551de0b6d6f974afe97
+key   = 7f7900e1f4d705285a7201ae160527cbe55241e658f13731dfaed47e4eff69fe
+范围：deliveries/ 下同批题包目录（排除本包）；来源：本地同批交付副本，题号取自目录名；不抓取网络。
+口径：brief=SHA-256(brief.md)；data=SHA-256(input/data/ 全部文件按路径排序拼接)；key=SHA-256(brief+data)；任一相同即判重复。
 
-对照包 55 个；本包 61 个文件（排除 .git/缓存/tmp）。
+对照包 55 个；本包 62 个文件（排除 .git/缓存/tmp）。
 
-- clawhunt-10014：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-10014：指纹相同 无；逐字节相同 0 个
-- clawhunt-10047：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-10047：指纹相同 无；逐字节相同 0 个
-- clawhunt-10718：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-10718：指纹相同 无；逐字节相同 0 个
-- clawhunt-10852：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-10852：指纹相同 无；逐字节相同 0 个
-- clawhunt-10964：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-10964：指纹相同 无；逐字节相同 0 个
-- clawhunt-11223：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-11223：指纹相同 无；逐字节相同 0 个
-- clawhunt-11272：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-11272：指纹相同 无；逐字节相同 0 个
-- clawhunt-11296：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-11296：指纹相同 无；逐字节相同 0 个
-- clawhunt-11300：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-11300：指纹相同 无；逐字节相同 0 个
-- clawhunt-11345：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-11345：指纹相同 无；逐字节相同 0 个
-- clawhunt-11679：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-11679：指纹相同 无；逐字节相同 0 个
-- clawhunt-12265：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12265：指纹相同 无；逐字节相同 0 个
-- clawhunt-12266：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12266：指纹相同 无；逐字节相同 0 个
-- clawhunt-12267：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12267：指纹相同 无；逐字节相同 0 个
-- clawhunt-12269：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12269：指纹相同 无；逐字节相同 0 个
-- clawhunt-12271：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12271：指纹相同 无；逐字节相同 0 个
-- clawhunt-12272：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12272：指纹相同 无；逐字节相同 0 个
-- clawhunt-12274：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12274：指纹相同 无；逐字节相同 0 个
-- clawhunt-12275：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12275：指纹相同 无；逐字节相同 0 个
-- clawhunt-12277：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12277：指纹相同 无；逐字节相同 0 个
-- clawhunt-12278：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12278：指纹相同 无；逐字节相同 0 个
-- clawhunt-12309：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12309：指纹相同 无；逐字节相同 0 个
-- clawhunt-12870：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-12870：指纹相同 无；逐字节相同 0 个
-- clawhunt-22411：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-22411：指纹相同 无；逐字节相同 0 个
-- clawhunt-22429：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-22429：指纹相同 无；逐字节相同 0 个
-- clawhunt-22510：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-22510：指纹相同 无；逐字节相同 0 个
-- clawhunt-22519：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-22519：指纹相同 无；逐字节相同 0 个
-- clawhunt-22800：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-22800：指纹相同 无；逐字节相同 0 个
-- clawhunt-22836：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-22836：指纹相同 无；逐字节相同 0 个
-- clawhunt-22908：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-22908：指纹相同 无；逐字节相同 0 个
-- clawhunt-22980：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-22980：指纹相同 无；逐字节相同 0 个
-- clawhunt-23040：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23040：指纹相同 无；逐字节相同 0 个
-- clawhunt-23080：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23080：指纹相同 无；逐字节相同 0 个
-- clawhunt-23100：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23100：指纹相同 无；逐字节相同 0 个
-- clawhunt-23140：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23140：指纹相同 无；逐字节相同 0 个
-- clawhunt-23180：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23180：指纹相同 无；逐字节相同 0 个
-- clawhunt-23220：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23220：指纹相同 无；逐字节相同 0 个
-- clawhunt-23240：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23240：指纹相同 无；逐字节相同 0 个
-- clawhunt-23256：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23256：指纹相同 无；逐字节相同 0 个
-- clawhunt-23262：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23262：指纹相同 无；逐字节相同 0 个
-- clawhunt-23266：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-23266：指纹相同 无；逐字节相同 0 个
-- clawhunt-2630：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-2630：指纹相同 无；逐字节相同 0 个
-- clawhunt-2816：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-2816：指纹相同 无；逐字节相同 0 个
-- clawhunt-8246：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8246：指纹相同 无；逐字节相同 0 个
-- clawhunt-8247：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8247：指纹相同 无；逐字节相同 0 个
-- clawhunt-8248：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8248：指纹相同 无；逐字节相同 0 个
-- clawhunt-8249：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8249：指纹相同 无；逐字节相同 0 个
-- clawhunt-8250：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8250：指纹相同 无；逐字节相同 0 个
-- clawhunt-8251：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8251：指纹相同 无；逐字节相同 0 个
-- clawhunt-8252：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8252：指纹相同 无；逐字节相同 0 个
-- clawhunt-8253：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8253：指纹相同 无；逐字节相同 0 个
-- clawhunt-8254：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8254：指纹相同 无；逐字节相同 0 个
-- clawhunt-8255：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8255：指纹相同 无；逐字节相同 0 个
-- clawhunt-8439：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-8439：指纹相同 无；逐字节相同 0 个
-- clawhunt-9836：结构不同，跳过三列指纹（需要 brief.md 与 input/data/{sites,events,slots,meta}.json + soundscape.csv）
 - clawhunt-9836：指纹相同 无；逐字节相同 0 个
 
 结论：合计命中 0 处（三列指纹相同或逐字节相同均计入）。

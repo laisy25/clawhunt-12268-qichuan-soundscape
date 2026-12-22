@@ -40,3 +40,5 @@ $ python tests/cross_check.py --out evidence/cross-check.txt ../clawhunt-*  # �
 == 三、复跑命令 ==
 python input/generate.py --check && python input/design/make_design.py --check && python -m pytest -q && python tests/manifest.py --check
 预期末四行：OK: input/data/* 与 reference/data.js 均与生成器一致（6 个文件） / [ok] 设计稿与参考成品默认视图逐字节一致（2 个文件） / 44 passed in ...s / [ok] MANIFEST.sha256 与磁盘一致（58 个文件）
+
+（fresh clone 复核记录将在克隆后追加）
